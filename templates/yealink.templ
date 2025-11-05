@@ -1,0 +1,185 @@
+package templates
+
+templ YealinkSection() {
+    <!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <title>Yealink USB Cameras</title>
+            @styles()
+        </head>
+        <body>
+            <h1 class="h3 mb-0 text-gray-800" style="text-align: center;">Yealink Product</h1>
+            @renderYealinkSection()
+        </body>
+    </html>
+}
+
+templ styles() {
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .usb-cameras-byod-kit {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .product-item:hover {
+            transform: scale(1.05);
+        }
+
+        .product-item a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .product-image-container {
+            position: relative;
+            padding-top: 75%; /* 4:3 aspect ratio */
+            overflow: hidden;
+        }
+
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-new-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            z-index: 10;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+        }
+
+        .product-description {
+            margin: 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Added space between sections */
+        .spaced-section {
+            margin-top: 40px; /* Adjust the space between sections */
+        }
+    </style>
+}
+
+templ renderYealinkSection() {
+    <section class="usb-cameras-byod-kit">
+        <div class="product-grid">
+            @renderProductItem(
+                "UVC85-BYOD", 
+                "Premium Audio and Video Conferencing Solution for Medium to Large Meeting Rooms",
+                "https://www.yealink.com/website-service/attachment/product/image/20240829/20240829075146551f1ab.png",
+                "/en/product-detail/uvc85-byod",
+            )
+            @renderProductItem(
+                "UVC40 E2", 
+                "All-in-One Intelligent USB Video Bar for Small and Huddle Rooms",
+                "https://www.yealink.com/website-service/attachment/product/image/20240729/2024072901535897755c9.jpg",
+                "/en/product-detail/uvc40-e2",
+            )
+            @renderProductItem(
+                "SmartVision 40", 
+                "Intelligent All-in-one Camera for Small-to-Medium Microsoft Teams Rooms",
+                "https://www.yealink.com/website-service/attachment/product/image/20240409/202404090902446069bc9ee48451982ca8ade8a5600f9.jpg",
+                "/en/product-detail/smartvision40",
+            )
+            @renderProductItem(
+                "SmartVision 60", 
+                "Intelligent 360° All-in-One Camera for Small-to-medium Microsoft Teams Rooms",
+                "https://www.yealink.com/website-service/attachment/product/image/20230915/202309150935208550d3f42784ad19586900571c9dc9a.jpg",
+                "/en/product-detail/smartvision60",
+            )
+        </div>
+    </section>
+
+    <!-- Added space between sections -->
+    <section class="usb-cameras-byod-kit spaced-section">
+        <div class="product-grid">
+            @renderProductItem(
+                "UVC85-BYOD", 
+                "Premium Audio and Video Conferencing Solution for Medium to Large Meeting Rooms",
+                "https://www.yealink.com/website-service/attachment/product/image/20240829/20240829075146551f1ab.png",
+                "/en/product-detail/uvc85-byod",
+            )
+            @renderProductItem(
+                "UVC40 E2", 
+                "All-in-One Intelligent USB Video Bar for Small and Huddle Rooms",
+                "https://www.yealink.com/website-service/attachment/product/image/20240729/2024072901535897755c9.jpg",
+                "/en/product-detail/uvc40-e2",
+            )
+            @renderProductItem(
+                "SmartVision 40", 
+                "Intelligent All-in-one Camera for Small-to-Medium Microsoft Teams Rooms",
+                "https://www.yealink.com/website-service/attachment/product/image/20240409/202404090902446069bc9ee48451982ca8ade8a5600f9.jpg",
+                "/en/product-detail/smartvision40",
+            )
+            @renderProductItem(
+                "SmartVision 60", 
+                "Intelligent 360° All-in-One Camera for Small-to-medium Microsoft Teams Rooms",
+                "https://www.yealink.com/website-service/attachment/product/image/20230915/202309150935208550d3f42784ad19586900571c9dc9a.jpg",
+                "/en/product-detail/smartvision60",
+            )
+        </div>
+    </section>
+}
+
+templ renderProductItem(name string, description string, imageUrl string, detailUrl templ.SafeURL) {
+    <div class="product-item">
+        <a href={detailUrl}>
+            <div class="product-image-container">
+                <div class="product-new-badge">NEW</div>
+                <img 
+                    src={imageUrl}
+                    alt={description}
+                    class="product-image"
+                />
+            </div>
+            <div class="product-info">
+                <h5 class="product-name">{name}</h5>
+                <p class="product-description">{description}</p>
+            </div>
+        </a>
+    </div>
+}

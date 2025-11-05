@@ -1,0 +1,152 @@
+package templates
+
+// LogoCarousel creates an infinite horizontal scrolling animation of company logos
+// This component is fully static and uses only CSS animations - no JavaScript required
+// Usage: @LogoCarousel([]string{"/static/images/clients/logo1.png", "/static/images/clients/logo2.png"})
+templ LogoCarousel(logoUrls []string) {
+    <div class="logo-carousel-container">
+        <style>
+            .logo-carousel-container {
+                width: 100%;
+                overflow: hidden;
+                position: relative;
+                padding: 3rem 0;
+                background: transparent;
+            }
+            
+            /* Gradient masks for smooth fade effect on edges */
+            .logo-carousel-container::before,
+            .logo-carousel-container::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                width: 150px;
+                height: 100%;
+                z-index: 2;
+                pointer-events: none;
+            }
+            
+            .logo-carousel-container::before {
+                left: 0;
+                background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+            }
+            
+            .logo-carousel-container::after {
+                right: 0;
+                background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+            }
+            
+            .logo-carousel-track {
+                display: flex;
+                width: fit-content;
+                animation: scroll 40s linear infinite;
+                gap: 4rem;
+            }
+            
+            /* Pause animation on hover */
+            .logo-carousel-container:hover .logo-carousel-track {
+                animation-play-state: paused;
+            }
+            
+            @keyframes scroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+            
+            .logo-carousel-item {
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem 2rem;
+                transition: all 0.3s ease;
+            }
+            
+            .logo-carousel-item img {
+                max-width: 140px;
+                max-height: 80px;
+                width: auto;
+                height: auto;
+                object-fit: contain;
+                filter: grayscale(100%) opacity(0.6);
+                transition: all 0.4s ease;
+            }
+            
+            /* Hover effect - highlight and scale */
+            .logo-carousel-item:hover img {
+                filter: grayscale(0%) opacity(1);
+                transform: scale(1.15);
+            }
+            
+            /* Responsive adjustments */
+            @media (max-width: 768px) {
+                .logo-carousel-container::before,
+                .logo-carousel-container::after {
+                    width: 80px;
+                }
+                
+                .logo-carousel-track {
+                    gap: 2rem;
+                }
+                
+                .logo-carousel-item {
+                    padding: 0.5rem 1rem;
+                }
+                
+                .logo-carousel-item img {
+                    max-width: 100px;
+                    max-height: 60px;
+                }
+            }
+        </style>
+        
+        <div class="logo-carousel-track">
+            <!-- First set of logos -->
+            for _, logoUrl := range logoUrls {
+                <div class="logo-carousel-item">
+                    <img src={ templ.SafeURL(logoUrl) } alt="Company Logo" loading="lazy"/>
+                </div>
+            }
+            <!-- Duplicate set for seamless infinite loop -->
+            for _, logoUrl := range logoUrls {
+                <div class="logo-carousel-item">
+                    <img src={ templ.SafeURL(logoUrl) } alt="Company Logo" loading="lazy"/>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+// LogoCarouselDark - Dark themed version for use on dark backgrounds
+templ LogoCarouselDark(logoUrls []string) {
+    <div class="logo-carousel-container logo-carousel-dark">
+        <style>
+            .logo-carousel-dark::before {
+                background: linear-gradient(to right, rgba(44,62,80,1) 0%, rgba(44,62,80,0) 100%);
+            }
+            
+            .logo-carousel-dark::after {
+                background: linear-gradient(to left, rgba(44,62,80,1) 0%, rgba(44,62,80,0) 100%);
+            }
+        </style>
+        
+        <div class="logo-carousel-track">
+            <!-- First set of logos -->
+            for _, logoUrl := range logoUrls {
+                <div class="logo-carousel-item">
+                    <img src={ templ.SafeURL(logoUrl) } alt="Company Logo" loading="lazy"/>
+                </div>
+            }
+            <!-- Duplicate set for seamless infinite loop -->
+            for _, logoUrl := range logoUrls {
+                <div class="logo-carousel-item">
+                    <img src={ templ.SafeURL(logoUrl) } alt="Company Logo" loading="lazy"/>
+                </div>
+            }
+        </div>
+    </div>
+}
